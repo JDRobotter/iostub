@@ -2,6 +2,11 @@
 iostub is a small and ready to use rust library to stub std::io::Read
 and embedded_io::Read (gated through `embio` feature) in test suites.
 
+## Note
+
+IOStub implement std::io and embedded::io Read + Write for convenience.
+Write methods are implemented but does nothing.
+
 ## Usage
 
 IOStub allow you to provide a object implementing std::io::Read which can be consumed by your test subject

@@ -1,6 +1,6 @@
 use std::cell::RefCell;
 use std::collections::VecDeque;
-use std::io::{Read, Result};
+use std::io::{Read, Result, Write};
 use std::rc::Rc;
 
 #[derive(Default)]
@@ -29,6 +29,18 @@ impl IOStub {
 
     pub fn push_read(&mut self, bytes: &[u8]) {
         self.reads.borrow_mut().push_back(Ok(Vec::from(bytes)));
+    }
+}
+
+impl Write for IOStub {
+    fn write(&mut self, buf: &[u8]) -> Result<usize> {
+        // stub, simply acknowledge a full write
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> Result<()> {
+        // stub, simply acknowledge a flush
+        Ok(())
     }
 }
 
@@ -71,6 +83,19 @@ impl embedded_io::ErrorType for IOStub {
 impl embedded_io::Read for IOStub {
     fn read(&mut self, buf: &mut [u8]) -> std::prelude::v1::Result<usize, Self::Error> {
         std::io::Read::read(self, buf)
+    }
+}
+
+#[cfg(feature = "embio")]
+impl embedded_io::Write for IOStub {
+    fn write(&mut self, buf: &[u8]) -> std::prelude::v1::Result<usize, Self::Error> {
+        // stub, simply acknowledge a full write
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::prelude::v1::Result<(), Self::Error> {
+        // stub, simply acknowledge a full write
+        Ok(())
     }
 }
 
