@@ -3,20 +3,23 @@ use std::collections::VecDeque;
 use std::io::{Read, Result};
 use std::rc::Rc;
 
+#[derive(Default)]
 pub struct IOStub {
     reads: Rc<RefCell<VecDeque<Result<Vec<u8>>>>>,
+}
+
+impl Clone for IOStub {
+    fn clone(&self) -> Self {
+        Self {
+            reads: self.reads.clone(),
+        }
+    }
 }
 
 impl IOStub {
     pub fn new() -> Self {
         Self {
             reads: Rc::new(RefCell::new(VecDeque::new())),
-        }
-    }
-
-    pub fn clone(&self) -> Self {
-        Self {
-            reads: self.reads.clone(),
         }
     }
 
@@ -50,7 +53,7 @@ impl Read for IOStub {
         buf[..wsz].copy_from_slice(copy);
 
         // if any push back any remaining bytes
-        if rem.len() > 0 {
+        if !rem.is_empty() {
             self.reads.borrow_mut().push_front(Ok(Vec::from(rem)));
         }
 
