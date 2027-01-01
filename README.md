@@ -1,7 +1,8 @@
 # iostub
-iostub is a small and ready to use rust library to stub std::io::Read in test suites.
+iostub is a small and ready to use rust library to stub std::io::Read
+and embedded_io::Read (gated through `embio` feature) in test suites.
 
-## usage
+## Usage
 
 IOStub allow you to provide a object implementing std::io::Read which can be consumed by your test subject
 and still allow you to push data or errors trough it.
@@ -34,5 +35,5 @@ and still allow you to push data or errors trough it.
         assert_eq!(e.kind(), ErrorKind::TimedOut);
 ```
 
-### caution
+### Caution
 This library was designed for testing purposes and is not optimised for anything else.

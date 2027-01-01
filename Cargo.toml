@@ -9,4 +9,10 @@ license-file = "LICENSE"
 version = "0.2.0"
 edition = "2021"
 
-[dependencies]
+[features]
+embio = ["embedded-io"]
+
+[dependencies.embedded-io]
+optional = true
+features = ["std"]
+version = "0.6.1"

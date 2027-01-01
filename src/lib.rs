@@ -62,6 +62,18 @@ impl Read for IOStub {
     }
 }
 
+#[cfg(feature = "embio")]
+impl embedded_io::ErrorType for IOStub {
+    type Error = std::io::Error;
+}
+
+#[cfg(feature = "embio")]
+impl embedded_io::Read for IOStub {
+    fn read(&mut self, buf: &mut [u8]) -> std::prelude::v1::Result<usize, Self::Error> {
+        std::io::Read::read(self, buf)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
